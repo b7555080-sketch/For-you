@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Special One ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff758c;
+            --secondary-pink: #ff7eb3;
+            --glass: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        nav button {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: white;
+            color: var(--primary-pink);
+        }
+
+        /* --- Page Structure --- */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Initial positions */
+        #page1 { transform: translateX(0); }
+        #page2 { transform: translateX(100%); }
+        #page3 { transform: translateX(200%); }
+
+        /* --- Animations --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 500px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        p { font-size: 1.1rem; line-height: 1.6; }
+
+        .btn-next {
+            margin-top: 25px;
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            background: white;
+            color: var(--primary-pink);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .btn-next:hover { transform: scale(1.1); }
+
+        /* --- Hearts Background --- */
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: move linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes move {
+            from { transform: translateY(100vh) rotate(0deg); }
+            to { transform: translateY(-10vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button onclick="showPage(1)">Start</button>
+        <button onclick="showPage(2)">Success</button>
+        <button onclick="showPage(3)">Letter</button>
+    </nav>
+
+    <section id="page1" class="page">
+        <div class="glass-card">
+            <div style="font-size: 50px;">✨</div>
+            <h1>Hey Gorgeous!</h1>
+            <p>Piddi...I have a small surprise for you. Are you ready to see how proud I am?</p>
+            <button class="btn-next" onclick="showPage(2)">Yes, Show Me! ➔</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="glass-card">
+            <div style="font-size: 50px;">🏆</div>
+            <h1>Big Congrats!</h1>
+            <p>Your hard work finally paid off. You proved that you can achieve anything you set your mind to. You are a Rockstar! 🌟</p>
+            <button class="btn-next" onclick="showPage(3)">Read My Message ➔</button>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div class="glass-card">
+            <div style="font-size: 50px;">💌</div>
+            <h1>To My Love,</h1>
+            <p>Watching you grow and succeed is my favorite thing. Your smile is the best reward. Let's celebrate this win together! ❤️</p>
+            <p style="font-style: italic; font-size: 0.9rem;">— Forever yours</p>
+            <button class="btn-next" onclick="alert('You are amazing! Now go tell her in person! 😉')">End with a Joy</button>
+        </div>
+    </section>
+
+    <script>
+        // Page Switching Logic
+        function showPage(num) {
+            const p1 = document.getElementById('page1');
+            const p2 = document.getElementById('page2');
+            const p3 = document.getElementById('page3');
+
+            if(num === 1) {
+                p1.style.transform = 'translateX(0)';
+                p2.style.transform = 'translateX(100%)';
+                p3.style.transform = 'translateX(200%)';
+            } else if(num === 2) {
+                p1.style.transform = 'translateX(-100%)';
+                p2.style.transform = 'translateX(0)';
+                p3.style.transform = 'translateX(100%)';
+            } else if(num === 3) {
+                p1.style.transform = 'translateX(-200%)';
+                p2.style.transform = 'translateX(-100%)';
+                p3.style.transform = 'translateX(0)';
+            }
+        }
+
+        // Generate Random Hearts
+        function createHearts() {
+            const heartIcons = ['❤️', '💖', '✨', '🌸', '💘'];
+            for(let i=0; i<30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+        createHearts();
+    </script>
+</body>
+</html>
